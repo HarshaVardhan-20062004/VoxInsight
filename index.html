@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VoxInsight - AI-powered speech emotion recognition system">
+    <title>VoxInsight - Speech Emotion Recognition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">VoxInsight</span>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#analyze" class="nav-link" data-page="analyze">Analyze</a></li>
+                <li><a href="#how-it-works" class="nav-link" data-page="how-it-works">How It Works</a></li>
+                <li><a href="#history" class="nav-link" data-page="history">History</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#analyze" class="nav-cta">Analyze Voice</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <main class="page-container">
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="page active" data-page="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Understand the Emotion Behind Every Voice</h1>
+                    <p class="hero-subtitle">An AI-powered speech analysis system that interprets vocal patterns to identify emotional expression with deep learning precision.</p>
+                    <div class="hero-cta">
+                        <a href="#analyze" class="btn btn-primary">Analyze a Voice</a>
+                        <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="waveform-container">
+                        <div class="waveform-line"></div>
+                        <div class="waveform-line"></div>
+                        <div class="waveform-line"></div>
+                        <div class="waveform-line"></div>
+                        <div class="waveform-line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trust-section">
+                <div class="trust-content">
+                    <h2 class="trust-title">Powered by Deep Learning</h2>
+                    <p class="trust-text">Our system uses advanced neural networks trained on the RAVDESS dataset to analyze speech features and identify emotional patterns in human voice.</p>
+                    <div class="trust-features">
+                        <div class="trust-feature">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text">Four Emotion Detection</span>
+                        </div>
+                        <div class="trust-feature">
+                            <span class="feature-icon">🧠</span>
+                            <span class="feature-text">Deep Learning Model</span>
+                        </div>
+                        <div class="trust-feature">
+                            <span class="feature-icon">📊</span>
+                            <span class="feature-text">Confidence Scoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYZE PAGE -->
+        <section id="analyze" class="page" data-page="analyze">
+            <div class="analyze-container">
+                <div class="analyze-main">
+                    <div class="input-section">
+                        <h2 class="section-title">Voice Input</h2>
+                        
+                        <!-- Upload Area -->
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <div class="upload-icon">📁</div>
+                                <p class="upload-text">Drop an audio file here</p>
+                                <p class="upload-subtext">or</p>
+                                <button class="btn btn-outline" id="chooseFile">Choose Audio</button>
+                                <input type="file" id="audioInput" accept=".wav,.mp3,.ogg,.m4a" hidden>
+                            </div>
+                        </div>
+
+                        <!-- Recording Section -->
+                        <div class="recording-section">
+                            <div class="recording-divider">or</div>
+                            <button class="btn btn-record" id="recordButton">
+                                <span class="record-icon">🎙</span>
+                                <span class="record-text">Start Recording</span>
+                            </button>
+                            <div class="recording-timer" id="recordingTimer" style="display: none;">
+                                <span class="timer-display">00:00</span>
+                                <button class="btn btn-stop" id="stopButton">Stop</button>
+                            </div>
+                        </div>
+
+                        <!-- Audio Preview -->
+                        <div class="audio-preview" id="audioPreview" style="display: none;">
+                            <div class="audio-info">
+                                <span class="audio-name" id="audioName">sample.wav</span>
+                                <span class="audio-duration" id="audioDuration">0:00</span>
+                            </div>
+                            <div class="waveform-display" id="waveformDisplay">
+                                <div class="waveform-bars"></div>
+                            </div>
+                            <audio id="audioPlayer" controls></audio>
+                            <div class="audio-actions">
+                                <button class="btn btn-remove" id="removeAudio">Remove</button>
+                                <button class="btn btn-primary" id="analyzeButton">Analyze Emotion</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analyze-sidebar">
+                    <div class="analysis-info">
+                        <h3 class="sidebar-title">Analysis Information</h3>
+                        <div class="info-placeholder">
+                            <p>Select or record an audio file to begin emotion analysis.</p>
+                            <div class="info-features">
+                                <div class="info-feature">
+                                    <span class="info-icon">✓</span>
+                                    <span>Supports WAV, MP3, OGG</span>
+                                </div>
+                                <div class="info-feature">
+                                    <span class="info-icon">✓</span>
+                                    <span>Real-time recording</span>
+                                </div>
+                                <div class="info-feature">
+                                    <span class="info-icon">✓</span>
+                                    <span>Instant analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text" id="loadingText">Listening to your voice...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT PAGE -->
+        <section id="result" class="page" data-page="result">
+            <div class="result-container">
+                <div class="result-header">
+                    <h2 class="result-title">Voice Analysis</h2>
+                    <button class="btn btn-secondary" id="newAnalysis">New Analysis</button>
+                </div>
+
+                <div class="result-content">
+                    <div class="emotion-display">
+                        <p class="emotion-label">Detected Emotion</p>
+                        <h1 class="emotion-name" id="emotionName">HAPPY</h1>
+                        <div class="confidence-display">
+                            <p class="confidence-label">Confidence</p>
+                            <p class="confidence-value" id="confidenceValue">92.4%</p>
+                        </div>
+                    </div>
+
+                    <div class="confidence-chart">
+                        <div class="chart-row">
+                            <span class="chart-label">Happy</span>
+                            <div class="chart-bar-container">
+                                <div class="chart-bar" data-emotion="happy" style="width: 92.4%;"></div>
+                            </div>
+                            <span class="chart-value">92%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Angry</span>
+                            <div class="chart-bar-container">
+                                <div class="chart-bar" data-emotion="angry" style="width: 4%;"></div>
+                            </div>
+                            <span class="chart-value">4%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Sad</span>
+                            <div class="chart-bar-container">
+                                <div class="chart-bar" data-emotion="sad" style="width: 2%;"></div>
+                            </div>
+                            <span class="chart-value">2%</span>
+                        </div>
+                        <div class="chart-row">
+                            <span class="chart-label">Fear</span>
+                            <div class="chart-bar-container">
+                                <div class="chart-bar" data-emotion="fear" style="width: 2%;"></div>
+                            </div>
+                            <span class="chart-value">2%</span>
+                        </div>
+                    </div>
+
+                    <div class="emotion-insight">
+                        <div class="insight-icon">💡</div>
+                        <p class="insight-text" id="insightText">Your voice shows patterns most strongly associated with a happy emotional expression.</p>
+                    </div>
+
+                    <div class="analysis-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Audio Duration</span>
+                            <span class="detail-value" id="detailDuration">0:03</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Analysis Time</span>
+                            <span class="detail-value" id="detailAnalysisTime">0.8s</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Model Status</span>
+                            <span class="detail-value">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="audio-replay">
+                        <h3 class="replay-title">Original Recording</h3>
+                        <audio id="resultAudio" controls></audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS PAGE -->
+        <section id="how-it-works" class="page" data-page="how-it-works">
+            <div class="how-container">
+                <h2 class="page-title">How It Works</h2>
+                <p class="page-subtitle">Our AI pipeline transforms your voice into emotional insights</p>
+                
+                <div class="pipeline">
+                    <div class="pipeline-step">
+                        <div class="step-icon">🎤</div>
+                        <h3 class="step-title">Voice Input</h3>
+                        <p class="step-description">Upload or record audio through your microphone</p>
+                    </div>
+                    <div class="pipeline-arrow">↓</div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">⚙️</div>
+                        <h3 class="step-title">Audio Processing</h3>
+                        <p class="step-description">Audio is preprocessed and normalized for analysis</p>
+                    </div>
+                    <div class="pipeline-arrow">↓</div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">📊</div>
+                        <h3 class="step-title">Feature Extraction</h3>
+                        <p class="step-description">Vocal features are extracted from the audio signal</p>
+                    </div>
+                    <div class="pipeline-arrow">↓</div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">🧠</div>
+                        <h3 class="step-title">Deep Learning Model</h3>
+                        <p class="step-description">Neural network analyzes patterns in the features</p>
+                    </div>
+                    <div class="pipeline-arrow">↓</div>
+                    <div class="pipeline-step">
+                        <div class="step-icon">🎯</div>
+                        <h3 class="step-title">Emotion Prediction</h3>
+                        <p class="step-description">Model predicts emotion with confidence scores</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY PAGE -->
+        <section id="history" class="page" data-page="history">
+            <div class="history-container">
+                <h2 class="page-title">Analysis History</h2>
+                
+                <div class="history-content" id="historyContent">
+                    <div class="empty-state" id="emptyHistory">
+                        <div class="empty-icon">📋</div>
+                        <p class="empty-text">Your voice analyses will appear here.</p>
+                        <a href="#analyze" class="btn btn-primary">Analyze your first recording</a>
+                    </div>
+                    
+                    <div class="history-table" id="historyTable" style="display: none;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>File</th>
+                                    <th>Emotion</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody">
+                                <!-- History items will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page" data-page="about">
+            <div class="about-container">
+                <h2 class="page-title">About the Model</h2>
+                
+                <div class="about-content">
+                    <div class="about-section">
+                        <h3 class="about-title">Dataset</h3>
+                        <p class="about-text">RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">Model Architecture</h3>
+                        <p class="about-text">Deep Learning Neural Network trained on speech features</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">Input</h3>
+                        <p class="about-text">Speech Audio (WAV, MP3, OGG formats supported)</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">Output</h3>
+                        <div class="emotion-output">
+                            <span class="output-emotion">Happy</span>
+                            <span class="output-emotion">Angry</span>
+                            <span class="output-emotion">Sad</span>
+                            <span class="output-emotion">Fear</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">How It Works</h3>
+                        <p class="about-text">Speech audio is transformed into numerical features that capture vocal characteristics such as pitch, tone, rhythm, and spectral properties. These features are then passed through a deep neural network that has learned to associate patterns in these features with emotional expressions. The model outputs probability scores for each emotion, allowing us to determine the most likely emotional state with a confidence measure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal" style="display: none;" role="alertdialog" aria-labelledby="errorTitle">
+        <div class="modal-content">
+            <h3 class="modal-title" id="errorTitle">Error</h3>
+            <p class="modal-message" id="errorMessage">An error occurred.</p>
+            <button class="btn btn-primary" id="closeError">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
